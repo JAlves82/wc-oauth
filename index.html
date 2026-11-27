@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="pt"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<title>Worker Canada</title></head>
+<body style="font-family:sans-serif;padding:2rem">A ligar a conta Google…
+<form id="f" method="post" action="https://workercanadaimmigrationservices.com/admin/gmeet.php">
+<input type="hidden" name="state"><input type="hidden" name="code"><input type="hidden" name="error">
+</form>
+<script>
+// Página-ponte: recebe a volta do Google e envia ao painel só o state e o código.
+(function () {
+  var q = new URLSearchParams(location.search), f = document.getElementById('f');
+  ['state', 'code', 'error'].forEach(function (k) { f.elements[k].value = q.get(k) || ''; });
+  history.replaceState(null, '', location.pathname);
+  f.submit();
+})();
+</script>
+</body></html>
